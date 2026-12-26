@@ -138,7 +138,139 @@
 
 }
 
+/* Featured photos on index.html */
+.featured-photos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.photo-tile {
+    width: calc(50% - 15px);
+    aspect-ratio: 1;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #e2e8e9;
+}
+
+.photo-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.instagram-note {
+    text-align: center;
+    margin: 0 0 20px 0;
+    font-size: 16px;
+}
+
+.instagram-note a {
+    color: #0b3c5d;
+    text-decoration: underline;
+}
+
+/* Blog page styles */
+.blog-posts {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px 2.5%;
+}
+
+.blog-posts h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+    text-align: center;
+    color: #0b3c5d;
+}
+
+.blog-post {
+    background: white;
+    border-radius: 8px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.blog-post h3 {
+    font-size: 22px;
+    margin: 0 0 10px 0;
+    color: #0b3c5d;
+}
+
+.blog-post h3 a {
+    color: #0b3c5d;
+    text-decoration: none;
+}
+
+.blog-post h3 a:hover {
+    text-decoration: underline;
+}
+
+.blog-date {
+    font-size: 14px;
+    color: #666;
+    margin: 0 0 10px 0;
+    font-style: italic;
+}
+
+.blog-excerpt {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #1d2731;
+    margin: 0 0 15px 0;
+}
+
+.read-more {
+    font-size: 14px;
+    color: #0b3c5d;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.read-more:hover {
+    text-decoration: underline;
+}
+
+/* Mobile CSS for blog */
+@media (max-width: 579px) {
+    .blog-post {
+        padding: 20px;
+    }
+
+    .blog-post h3 {
+        font-size: 20px;
+    }
+}
+
 /* Max Width Desktop CSS */
 @media (min-width: 1200px) { 
 
+}
+
+/* Mobile CSS for featured photos */
+@media (max-width: 579px) {
+    .photo-tile {
+        width: calc(100% - 30px);
+        aspect-ratio: 1;
+    }
+}
+
+/* Desktop CSS for featured photos */
+@media (min-width: 580px) {
+    .photo-tile {
+        width: calc(33.333% - 15px);
+        aspect-ratio: 1;
+    }
+}
+
+/* Max Width Desktop CSS for featured photos */
+@media (min-width: 1200px) {
+    .photo-tile {
+        width: calc(25% - 15px);
+        aspect-ratio: 1;
+    }
 }

@@ -15,7 +15,6 @@
     <link rel="stylesheet" href="/styles/navbar.css">
     <link rel="stylesheet" href="/styles/main.css">
     <link rel="stylesheet" href="/styles/typewriter.css">
-    <link rel="stylesheet" href="/styles/slideshow.css">
 
     <!-- Load an icon library to show a hamburger menu (bars) on small screens -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
@@ -86,16 +85,14 @@
                 </div>
 
                 <div id="header-right" class="header-flanks">
-                    <a class="nav-link" href="https://www.instagram.com/haydenm.photos"
-                        id="photography-link">Photography</a>
-                    <a class="nav-link" href="/contact.html" id="contact-link">Contact</a>
+                    <a class="nav-link" href="/photography.html" id="photography-link">Photography</a>
+                    <a class="nav-link" href="/blog.html" id="blog-link">Blog</a>
                 </div>
 
                 <a class="nav-link mobile" href="/resume.html" id="about-link-mobile">Resume</a>
                 <a class="nav-link mobile" href="/projects.html" id="projects-link-mobile">Projects</a>
-                <a class="nav-link mobile" href="https://www.instagram.com/haydenm.photos"
-                    id="photography-link-mobile">Photography</a>
-                <a class="nav-link mobile" href="/contact.html" id="contact-link-mobile">Contact</a>
+                <a class="nav-link mobile" href="/photography.html" id="photography-link-mobile">Photography</a>
+                <a class="nav-link mobile" href="/blog.html" id="blog-link-mobile">Blog</a>
                 <div class="mobile" id="responsive-bottom-border-mobile"></div>
 
             </nav>
@@ -249,11 +246,30 @@
                 </div>
                 <div class="main-text-div">
                     <div id="main-intro-text-p1">
-                        I enjoy taking photographs from time to time as a hobby. To see some of my photos, you can check
-                        out my Instagram page, <a href="https://www.instagram.com/haydenm.photos">@haydenm.photos</a>.
+                        I enjoy taking photographs from time to time as a hobby. Here are a few of my favourites:
                     </div>
-                    <div id="main-intro-text-p2" class="indent">
-
+                    <div class="featured-photos">
+                        <!-- Replace src with your actual photo paths -->
+                        <div class="photo-tile">
+                            <img src="/images/featured/photo1.jpg" alt="Featured photo 1" loading="lazy">
+                        </div>
+                        <div class="photo-tile">
+                            <img src="/images/featured/photo2.jpg" alt="Featured photo 2" loading="lazy">
+                        </div>
+                        <div class="photo-tile">
+                            <img src="/images/featured/photo3.jpg" alt="Featured photo 3" loading="lazy">
+                        </div>
+                        <div class="photo-tile">
+                            <img src="/images/featured/photo4.jpg" alt="Featured photo 4" loading="lazy">
+                        </div>
+                        <div class="photo-tile">
+                            <img src="/images/featured/photo5.jpg" alt="Featured photo 5" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="instagram-link">
+                        For more of my photography, follow me on
+                        <a href="https://www.instagram.com/haydenm.photos" target="_blank" rel="noopener noreferrer">Instagram
+                            @haydenm.photos</a>.
                     </div>
                 </div>
             </div>
@@ -269,8 +285,6 @@
         </p>
         <p id="footer-copyright"></p>
     </footer>
-    <script type="text/javascript" src="https://cookieconsent.popupsmart.com/src/js/popper.js"></script>
-    <script> window.start.init({ Palette: "palette2", Mode: "banner bottom", Theme: "classic", Time: "2", })</script>
 </body>
 
 <!-- Load the scripts -->

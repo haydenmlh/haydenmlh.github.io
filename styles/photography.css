@@ -1,0 +1,85 @@
+/* General CSS - All screens */
+@media (min-width: 50px) {
+    #content-header-img {
+        background-image: url("/images/page_headers/photography.jpg");
+    }
+
+    .photo-gallery {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+        padding: 20px 2.5%;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .photo-tile {
+        position: relative;
+        width: calc(50% - 15px);
+        aspect-ratio: 1;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #e2e8e9;
+        cursor: pointer;
+    }
+
+    .photo-tile img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .photo-caption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(0, 0, 0, 0.6);
+        color: white;
+        padding: 8px 12px;
+        font-size: 14px;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+    }
+
+    .photo-tile:hover .photo-caption {
+        opacity: 1;
+    }
+
+    .instagram-note {
+        text-align: center;
+        margin: 0 0 20px 0;
+        font-size: 16px;
+    }
+
+    .instagram-note a {
+        color: #0b3c5d;
+        text-decoration: underline;
+    }
+}
+
+/* Mobile CSS */
+@media (max-width: 579px) {
+    .photo-tile {
+        width: calc(100% - 30px);
+        aspect-ratio: 1;
+    }
+}
+
+/* Desktop CSS */
+@media (min-width: 580px) {
+    .photo-tile {
+        width: calc(33.333% - 15px);
+        aspect-ratio: 1;
+    }
+}
+
+/* Max Width Desktop CSS */
+@media (min-width: 1200px) {
+    .photo-tile {
+        width: calc(25% - 15px);
+        aspect-ratio: 1;
+    }
+}
