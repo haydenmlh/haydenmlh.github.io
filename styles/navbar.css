@@ -305,15 +305,15 @@
     nav.responsive {
         display: grid;
         grid-template-columns: 44px calc(100% - 44px - 156.94px) 156.94px;
-        grid-template-rows: 50px 31px 31px 31px 31px 31px 3px;
+        grid-template-rows: 50px 31px 31px 31px 31px 3px;
         width: 100%;
-        height: 208px;
+        height: 177px;
         grid-template-areas:
             "icon name name"
             "about about about"
             "projects projects projects"
             "photos photos photos"
-            "contact contact contact"
+            "blog blog blog"
             "line line line";
     }
 
@@ -341,8 +341,8 @@
         display: block;
     }
 
-    nav.responsive #contact-link-mobile {
-        grid-area: contact;
+    nav.responsive #blog-link-mobile {
+        grid-area: blog;
         display: block;
     }
 
