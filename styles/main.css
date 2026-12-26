@@ -153,6 +153,7 @@
     border-radius: 8px;
     overflow: hidden;
     background: #e2e8e9;
+    cursor: pointer;
 }
 
 .photo-tile img {
@@ -171,6 +172,84 @@
 .instagram-note a {
     color: #0b3c5d;
     text-decoration: underline;
+}
+
+/* Lightbox modal: click a featured photo to enlarge, click off it to close */
+.photo-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.85);
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.photo-modal.open {
+    display: flex;
+}
+
+.photo-modal-content {
+    max-width: min(1100px, 100%);
+    max-height: 100%;
+    text-align: center;
+}
+
+.photo-modal-content img {
+    max-width: 100%;
+    max-height: calc(100vh - 110px);
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto;
+}
+
+.photo-modal-caption {
+    color: white;
+    font-size: 16px;
+    margin-top: 12px;
+}
+
+.photo-modal-close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 4px 8px;
+}
+
+.photo-modal-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.12);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-size: 28px;
+    line-height: 1;
+    width: 48px;
+    height: 48px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.photo-modal-nav:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.photo-modal-prev {
+    left: 16px;
+}
+
+.photo-modal-next {
+    right: 16px;
 }
 
 /* Blog page styles */

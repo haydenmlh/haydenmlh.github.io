@@ -2,6 +2,10 @@
 @media (min-width: 50px) {
     .tile-link {
         text-decoration: none;
+        /* Fill the tile so the date can pin to the bottom */
+        display: flex;
+        flex-direction: column;
+        flex: 1;
     }
 
     #content-header-img {
@@ -17,14 +21,20 @@
         margin: 10px 2.5% 0 2.5%;
         display: flex;
         flex-wrap: wrap;
+        /* Tiles in a row stretch to equal height */
+        align-items: stretch;
         width: min(95%, 1200px);
     }
 
     .tile {
         background: #e2e8e9;
         float: left;
+        display: flex;
+        flex-direction: column;
         width: calc(100%/2 - 100vh * 0.027 - 10px);
-        height: calc(100%/2 - 100vh * 0.025);
+        /* Natural height: overrides the fixed height scripts/projects.js sets,
+           which clipped text and left uneven bottom padding between tiles */
+        height: auto !important;
         margin: 0 10px 12px 0;
         padding: max(10px, 1%);
         border-radius: 8px;
@@ -32,12 +42,20 @@
 
     .img-wrapper {
         width: 100%;
-        height: 80%;
+        /* Natural height so title/language/description flow inside the tile;
+           overrides the square height scripts/projects.js sets.
+           Flex column filling the tile so the date can pin to the bottom. */
+        height: auto !important;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
     }
 
     .tile-content {
-        height: 100%;
+        display: block;
         width: 100%;
+        /* Keep the square image crop the script used to enforce */
+        aspect-ratio: 1 / 1;
         object-fit: cover;
         z-index: 999;
         border-radius: 5px;
@@ -45,27 +63,43 @@
     
     .tile-title {
         width: 100%;
+        box-sizing: border-box;
         padding: 4px 0 0 5px;
         margin: 0 auto;
         position: relative;
         font-family: 'Roboto', sans-serif;
         font-size: 24px;
+        line-height: 1.2;
     }
 
     .tile-lang {
         width: 100%;
+        box-sizing: border-box;
         padding: 2px 0 0 5px;
         margin: 0 auto;
         position: relative;
         font-size: 13px;
+        /* Reserve two lines so buttons align across a row even when
+           only some tiles have a second language line; centre the
+           text vertically so a single line doesn't leave a gap
+           between it and the button */
+        line-height: 1.4;
+        min-height: 2.8em;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
     }
 
     .tile-description {
-        padding: 3px 0 5px 5px;
+        padding: 3px 0 10px 5px;
         margin: 0;
         position: relative;
         height: auto;
         font-size: 15px;
+        /* Fill remaining tile height so the date pins to the bottom */
+        display: flex;
+        flex-direction: column;
+        flex: 1;
     }
 
     .tile-description-paragraph {
@@ -75,6 +109,69 @@
 
     .tile-date {
         text-align: right;
+        /* Pin to the bottom of the tile, with a minimum gap above */
+        margin-top: auto;
+        padding-top: 8px;
+    }
+
+    /* App-icon tile image: show the whole icon instead of cropping it */
+    .tile-content-icon {
+        object-fit: contain;
+        background: white;
+        padding: 15%;
+        box-sizing: border-box;
+    }
+
+    .tile-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .tile-github-button {
+        display: inline-block;
+        /* Keep natural width inside the flex-column description */
+        align-self: flex-start;
+        margin: 4px 0 8px 0;
+        padding: 7px 16px;
+        background: #0b3c5d;
+        color: white;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        box-shadow: 0 1px 3px rgba(11, 60, 93, 0.25);
+        transition: box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    /* Non-clickable badge for coursework projects with private repos */
+    .tile-private-badge {
+        display: inline-block;
+        align-self: flex-start;
+        margin: 4px 0 8px 0;
+        padding: 6px 15px;
+        background: #d5dbdd;
+        color: #4a5a63;
+        border: 1px solid #b8c0c4;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: default;
+    }
+
+    .tile-github-button:hover {
+        background: #12507a;
+        box-shadow: 0 2px 6px rgba(11, 60, 93, 0.3);
+    }
+
+    .tile-github-button:active {
+        background: #09304a;
+        box-shadow: 0 1px 2px rgba(11, 60, 93, 0.25);
+    }
+
+    .tile-github-button:focus-visible {
+        outline: 2px solid #12507a;
+        outline-offset: 2px;
     }
     /* End of vertical table */
 } 

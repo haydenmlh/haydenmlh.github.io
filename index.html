@@ -127,6 +127,34 @@
                     <div class="project-div">
                         <div class="project-title-div">
                             <div class="project-title-left-div">
+                                <p class="project-title"><b>AI-Powered Mock Interviewer</b></p>
+                                <p class="project-frameworks">Frameworks: React, Vite, Deepgram, LLM APIs</p>
+                            </div>
+                            <div class="project-title-left-div">
+                                <p class="project-links"><a
+                                        href="https://github.com/fdmgroup-hk/mock-interviewer-js">GitHub</a> | <a
+                                        href="https://interview.haydenmlh.com/">Live Site</a></p>
+                            </div>
+                        </div>
+                        <p class="project-description">
+                            A web app for practising interview answers in a simulated video-call setting. It
+                            generates tailored questions from a job description and CV, transcribes spoken answers
+                            with Deepgram, asks questions with text-to-speech, and produces detailed LLM feedback
+                            reports. Includes practice and mock interview modes, live camera posture cues, and
+                            audio/video recording.
+                        </p>
+                        <p class="project-description">
+                            Created for the FDM Consultant AI Pod Project and presented
+                            to over 30 consultants, coaches, and account managers, and adopted by over 50
+                            consultants in FDM Hong Kong to prepare for placement interviews.
+                        </p>
+                    </div>
+
+                    <hr>
+
+                    <div class="project-div">
+                        <div class="project-title-div">
+                            <div class="project-title-left-div">
                                 <p class="project-title"><b>Recipe Book</b></p>
                                 <p class="project-frameworks">Frameworks: React, Django, SQLite</p>
                             </div>
@@ -185,32 +213,6 @@
                     <div class="project-div">
                         <div class="project-title-div">
                             <div class="project-title-left-div">
-                                <p class="project-title"><b>CatchTheClimate App</b></p>
-                                <p class="project-frameworks">Framework: React Native</p>
-                            </div>
-                            <div class="project-title-left-div">
-                                <p class="project-links"><a
-                                        href="https://github.com/haydenmlh/CatchTheClimate">GitHub</a></p>
-                            </div>
-                        </div>
-                        <div class="project-image-div">
-                            <!-- <img src="" class="project-img" alt="project-image"> -->
-                        </div>
-                        <p class="project-description">
-                            Developed a front-end React Native app which queries and displays weather data from
-                            OpenWeatherAPI
-                            Implemented search function by city or zip code and queried API based on input
-                            Shortened time to display data by 70% by using local storage to store the last-searched city
-                            and cache
-                            weather data using react-native-mmkv-storage
-                        </p>
-                    </div>
-
-                    <hr>
-
-                    <div class="project-div">
-                        <div class="project-title-div">
-                            <div class="project-title-left-div">
                                 <p class="project-title"><b>Schmart App | Hack The Valley 5 - 1st Place</b></p>
                                 <p class="project-frameworks">Frameworks: React Native, Flask</p>
                             </div>
@@ -246,10 +248,39 @@
                     <div id="main-intro-text-p1">
                         I enjoy taking photographs from time to time as a hobby. Here are a few of my favourites:
                     </div>
+                    <div class="featured-photos">
+                        <div class="photo-tile" data-caption="Central M&amp;S"><img src="/images/featured/central_mns.jpg"
+                                alt="Central M&amp;S photograph by Hayden Mak" loading="lazy" decoding="async"></div>
+                        <div class="photo-tile" data-caption="Graffiti Eyes"><img src="/images/featured/graffiti_eyes.jpg"
+                                alt="Graffiti eyes photograph by Hayden Mak" loading="lazy" decoding="async"></div>
+                        <div class="photo-tile" data-caption="Kai Tak"><img src="/images/featured/kaitak_myself.jpg"
+                                alt="Self-portrait at Kai Tak by Hayden Mak" loading="lazy" decoding="async"></div>
+                        <div class="photo-tile" data-caption="Porsche and Motorcycle"><img src="/images/featured/porsche_and_motorcycle.jpg"
+                                alt="Porsche and motorcycle photograph by Hayden Mak" loading="lazy"
+                                decoding="async"></div>
+                        <div class="photo-tile" data-caption="Reflection"><img src="/images/featured/reflection.jpg"
+                                alt="Reflection photograph by Hayden Mak" loading="lazy" decoding="async"></div>
+                        <div class="photo-tile" data-caption="Symmetry Building"><img src="/images/featured/symmetry_building.jpg"
+                                alt="Symmetrical building photograph by Hayden Mak" loading="lazy"
+                                decoding="async"></div>
+                    </div>
                     <div class="instagram-link">
                         For more of my photography, follow me on Instagram
                         <a href="https://www.instagram.com/haydenm.photos" target="_blank"
                             rel="noopener noreferrer">@haydenm.photos</a>.
+                    </div>
+                    <div class="photo-modal" id="photo-modal" role="dialog" aria-modal="true"
+                        aria-label="Enlarged photo">
+                        <button type="button" class="photo-modal-close" id="photo-modal-close"
+                            aria-label="Close enlarged photo">&times;</button>
+                        <button type="button" class="photo-modal-nav photo-modal-prev" id="photo-modal-prev"
+                            aria-label="Previous photo">&#8249;</button>
+                        <button type="button" class="photo-modal-nav photo-modal-next" id="photo-modal-next"
+                            aria-label="Next photo">&#8250;</button>
+                        <div class="photo-modal-content">
+                            <img id="photo-modal-img" src="" alt="">
+                            <div class="photo-modal-caption" id="photo-modal-caption"></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -266,6 +297,60 @@
         <p id="footer-copyright"></p>
     </footer>
     <!-- Load the scripts -->
+    <script>
+        (function () {
+            var modal = document.getElementById('photo-modal');
+            var modalImg = document.getElementById('photo-modal-img');
+            var modalCaption = document.getElementById('photo-modal-caption');
+            var closeBtn = document.getElementById('photo-modal-close');
+            var prevBtn = document.getElementById('photo-modal-prev');
+            var nextBtn = document.getElementById('photo-modal-next');
+            var tiles = Array.prototype.slice.call(
+                document.querySelectorAll('.featured-photos .photo-tile'));
+            var current = 0;
+
+            function show(index) {
+                current = (index + tiles.length) % tiles.length;
+                var tile = tiles[current];
+                var img = tile.querySelector('img');
+                modalImg.src = img.src;
+                modalImg.alt = img.alt;
+                modalCaption.textContent = tile.getAttribute('data-caption') || '';
+            }
+
+            function openModal(index) {
+                show(index);
+                modal.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                modal.classList.remove('open');
+                modalImg.src = '';
+                document.body.style.overflow = '';
+            }
+
+            tiles.forEach(function (tile, index) {
+                tile.addEventListener('click', function () { openModal(index); });
+            });
+
+            prevBtn.addEventListener('click', function () { show(current - 1); });
+            nextBtn.addEventListener('click', function () { show(current + 1); });
+
+            // Click off the photo (on the dark backdrop) to close;
+            // clicks on the photo itself do not close it.
+            modal.addEventListener('click', function (event) {
+                if (event.target === modal) closeModal();
+            });
+            closeBtn.addEventListener('click', closeModal);
+            document.addEventListener('keydown', function (event) {
+                if (!modal.classList.contains('open')) return;
+                if (event.key === 'Escape') closeModal();
+                else if (event.key === 'ArrowLeft') show(current - 1);
+                else if (event.key === 'ArrowRight') show(current + 1);
+            });
+        })();
+    </script>
 <script src="/scripts/main.js" defer></script>
 <script src="/scripts/navbar.js" defer></script>
 <script src="/scripts/typewriter.js" defer></script>
