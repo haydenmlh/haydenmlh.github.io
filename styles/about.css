@@ -8,9 +8,10 @@
         background-image: url("/images/page_headers/about.jpg");
     }
     #about-resume {
+        display: block;
         width: 80%;
         height: clamp(800px, calc(100vh - 100px - 55px - 30px),2000px);
-        margin-top: 15px;
+        margin: 15px auto 0 auto;
     }
 }
 
